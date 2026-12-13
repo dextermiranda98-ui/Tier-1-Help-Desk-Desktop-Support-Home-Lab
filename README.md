@@ -1,46 +1,48 @@
-# 🖥️ Desktop Support & Help Desk Operations Lab
+# 🖥️ Tier 1 Help Desk & Desktop Support Lab
 
-Welcome to my **Desktop Support & Help Desk** portfolio. This repository hosts troubleshooting playbooks, standard operating procedures (SOPs), ticketing workflows, and lab notes built in my virtualized test environment (`corp.project-x-dc.com`).
+Welcome to my **Tier 1 Help Desk & Desktop Support** portfolio. This repository hosts troubleshooting playbooks, standard operating procedures (SOPs), ticketing workflows, and lab notes built in my virtualized test environment (`lab.local`).
 
-Engineered in **VMware Workstation**, the lab focuses on **Tier 1/Tier 2 end-user support, Windows workstation and server administration, user account lifecycle management, local network diagnostics, and clean ticket documentation**.
-
----
-
-## 🗺️ Lab Topology & Environment Specs
-*   **Domain Controller:** Windows Server 2022 (`corp.project-x-dc.com` | IP: `10.0.0.5`)
-*   **Services Hosted:** Active Directory Domain Services (AD DS), DNS, DHCP, Group Policy (GPMC)
-*   **Endpoints:** Windows 10/11 Enterprise & Ubuntu Linux Client Workstations
-*   **Ticketing & Queue System:** osTicket (Simulated Help Desk Portal)
-*   **Telemetry & SIEM:** Wazuh Manager & Endpoint Security Agents
-*   **Attack Platform:** Kali Linux (External threat simulation host)
+Engineered in **VMware Workstation**, the lab focuses on **Tier 1 end-user support, Windows 11 workstation diagnostics, Active Directory user administration, Group Policy deployment, local network troubleshooting, and clear ticket documentation**.
 
 ---
 
-## 📁 Repository Navigation & Documentation
-I have structured this repository to reflect standard corporate IT and security operations. Click the links below to view the detailed work, scripts, and simulation reports:
+## 🗺️ Lab Topology & Environment
 
-### 👤 [1. Active Directory & Identity Management (IAM)](./1_Active_Directory_IAM/User-Provisioning-SOP.md)
-*   **What's Inside:** Active Directory OU architecture, role-based access control (RBAC), and standard operating procedures (SOPs) for secure user onboarding/offboarding.
-*   **GPOs Implemented:** Account lockout policies, password complexity requirements, and software restriction policies to block malicious execution.
-*   **Configurations:** View our custom [GPO Hardening Scripts & Baselines](./Configuration-Scripts/).
+| Hostname | Operating System | Role | Static IP | Subnet Mask | DNS Server |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `DC01-Server` | Windows Server 2022 | Domain Controller, DNS, File Server (`lab.local`) | `192.168.10.10` | `255.255.255.0` | `192.168.10.10` |
+| `WIN11-CL01` | Windows 11 Enterprise | Domain-Joined Workstation / Endpoint | `192.168.10.20` | `255.255.255.0` | `192.168.10.10` |
 
-### 🛠️ [2. Desktop Support & Troubleshooting Playbook](./2_Endpoint_Troubleshooting/Desktop-Support-Playbook.md)
-*   **What's Inside:** Step-by-step technical resolution steps for common enterprise support scenarios.
-*   **Scenarios Covered:** Diagnosing and recovering from Windows BSODs, resolving local network/DNS drops (APIPA recovery), and managing support tickets using an **osTicket** SLA structure.
-
-### 🛡️ [3. Endpoint Security & Telemetry (Wazuh SIEM)](./3_Security_Telemetry/Endpoint-Monitoring-Wazuh.md)
-*   **What's Inside:** Deployment and configuration of Wazuh SIEM monitoring agents across the domain controller and endpoints.
-*   **Configurations:** Check out the [Custom Wazuh Rules & Configurations](./Configuration-Scripts/) utilized to alert on credential attacks and privilege escalations.
-
-### 🎯 [4. Incident Response & Threat Simulation (Red vs. Blue)](./Documentation/)
-*   **What's Inside:** Comprehensive cyber attack simulation reports analyzing system exploits, credential access, and host defense mitigation.
-*   **Artifacts Used:** View the educational [Python Attack Scripts & Templates](./Attack-Artifacts/) used during the simulations.
-*   **Visual Proof:** Step-by-step verification and logs via our [Evidence Screenshots](./Evidence-Screenshots/) gallery (featuring Wazuh alerts and Domain Controller telemetry).
+* **Ticketing & Support Queue:** osTicket (Tier 1 Help Desk intake, triage, priority handling, and SLA tracking)
+* **Lab Host:** VMware Workstation (`192.168.10.0/24` isolated network segment)
 
 ---
 
-## ⚙️ Core Competencies Demonstrated
-*   **Systems Administration:** Windows Server 2022, Active Directory administration, Group Policy management, and virtualization (VMware).
-*   **Desktop Support:** Operating system troubleshooting (Windows/macOS/Linux), hardware diagnostic testing, and local network diagnostics (TCP/IP, DHCP, DNS).
-*   **Security & Telemetry:** SIEM deployment (Wazuh), endpoint monitoring, log analysis, and incident triage.
-*   **IT Operations:** Help Desk queue triage, SLA adherence, change management, and tech
+## 📁 Repository Structure & Procedures
+
+### 1. 🛠️ Tier 1 Troubleshooting & Endpoint Diagnostics
+* **Focus:** Step-by-step resolution guides for common Tier 1 support tickets and Windows 11 endpoint issues.
+* **Network & DNS Isolation:** Static IPv4 configuration (`192.168.10.0/24`), pointing client DNS to `DC01-Server` (`192.168.10.10`) for domain discovery and `SYSVOL` access, and isolating Layer 3 connectivity vs. DNS resolution using `ipconfig /all`, `ipconfig /flushdns`, `ping` (IP vs. FQDN), `nslookup lab.local`, `tracert`, and `netstat`.
+* **Windows 11 Diagnostics & Repair:** Reviewing Event Viewer (`System` and `Application` logs), monitoring CPU/memory/disk bottlenecks with Task Manager and Resource Monitor, managing background services (`services.msc`) and print queues (`spoolsv.exe`), running `sfc /scannow` and `DISM` repairs, and diagnosing corrupted vs. temporary user profiles.
+
+### 2. 👤 Active Directory, File Shares & Group Policy
+* **Focus:** Standard operating procedures for Tier 1 account administration, shared drives, and endpoint configuration.
+* **AD DS & Account Management:** Promoting `DC01-Server` for `lab.local`, joining `WIN11-CL01`, verifying secure channel/policy state (`whoami`, `gpresult /r`, `Test-ComputerSecureChannel`), organizing OUs (`IT_Staff`), users (`ttech`), and security groups (`CompanyShare_Users`) in ADUC, and handling account lockouts, password resets, and group access requests.
+* **File Shares & GPOs:** Provisioning `C:\CompanyShare` with NTFS and Share permissions, testing manual drive mapping (`net use Z:` and File Explorer), deploying drive maps via Group Policy (`User Configuration > Preferences > Windows Settings > Drive Maps`), and verifying updates with `gpupdate /force` and `gpresult /r`.
+
+### 3. 🎫 Ticketing Workflows & Knowledge Base
+* **Focus:** Structured queue management, clean handoffs, and repeatable end-user documentation.
+* **Contents:** osTicket categories, priority/SLA workflows, clear ticket notes and escalation handoffs, and step-by-step user support guides.
+
+### 4. 🧪 Lab Test Logs & Key Takeaways
+* **Focus:** Step-by-step lab notes, verification checks, and lessons learned from troubleshooting real configuration issues.
+* **Subnet & DNS Alignment:** Client domain joins and `gpresult` policy pulls fail if secondary public DNS entries remain on the client NIC or if VMs sit on mismatched subnets.
+* **Policy Scope & Isolation:** Linking computer/user GPOs to custom OUs rather than default containers (`CN=Users` / `CN=Computers`) keeps inheritance predictable, and testing IP before hostname immediately separates network faults from DNS faults.
+
+---
+
+## ⚙️ Core Tier 1 Competencies
+
+* **Help Desk & Desktop Support:** Tier 1 troubleshooting, Windows 10/11 support, `sfc` / `DISM` / Event Viewer / Task Manager / print spooler diagnostics, user profile issues, ticket documentation, and SLA awareness
+* **Identity, Directory & File Access (Lab):** Active Directory (AD DS), ADUC, OUs, security groups, password resets/unlocks, GPO drive mappings, `gpupdate` / `gpresult`, NTFS/Share permissions, and core networking (`TCP/IP`, `DNS`, `DHCP`, `ipconfig`, `nslookup`, `ping`)
+* **Support Tools & Virtualization:** osTicket, Windows Server 2022, and VMware Workstation
