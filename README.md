@@ -1,8 +1,8 @@
-# 🖥️ Enterprise Infrastructure, Support Operations & Threat Simulation Lab
+# 🖥️ Desktop Support & Help Desk Operations Lab
 
-Welcome to my Enterprise Support & Systems Security portfolio. This repository hosts the documentation, configurations, standard operating procedures (SOPs), and simulation reports developed within my simulated corporate environment: **`corp.project-x-dc.com`**.
+Welcome to my **Desktop Support & Help Desk** portfolio. This repository hosts troubleshooting playbooks, standard operating procedures (SOPs), ticketing workflows, and lab notes built in my virtualized test environment (`corp.project-x-dc.com`).
 
-This lab was engineered using **VMware Workstation** to mirror a real-world enterprise network, focusing on system administration, user lifecycle management, desktop support, endpoint telemetry, and active threat detection.
+Engineered in **VMware Workstation**, the lab focuses on **Tier 1/Tier 2 end-user support, Windows workstation and server administration, user account lifecycle management, local network diagnostics, and clean ticket documentation**.
 
 ---
 
