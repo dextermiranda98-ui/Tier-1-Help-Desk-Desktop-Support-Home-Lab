@@ -1,48 +1,53 @@
-# 🖥️ Tier 1 Help Desk & Desktop Support Lab
+# 🖥️ Tier 1 Help Desk & Desktop Support Home Lab
 
-Welcome to my **Tier 1 Help Desk & Desktop Support** portfolio. This repository hosts troubleshooting playbooks, standard operating procedures (SOPs), ticketing workflows, and lab notes built in my virtualized test environment (`lab.local`).
-
-Engineered in **VMware Workstation**, the lab focuses on **Tier 1 end-user support, Windows 11 workstation diagnostics, Active Directory user administration, Group Policy deployment, local network troubleshooting, and clear ticket documentation**.
+A hands-on virtualized home lab built in **VMware Workstation** (`lab.local`) to practice everyday **Tier 1 Help Desk and Desktop Support** tasks—including user account administration, network drive mapping, Windows 11 troubleshooting, network diagnostics, and ticket documentation.
 
 ---
 
-## 🗺️ Lab Topology & Environment
+## 🗺️ Lab Setup & Topology
 
 | Hostname | Operating System | Role | Static IP | Subnet Mask | DNS Server |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `DC01-Server` | Windows Server 2022 | Domain Controller, DNS, File Server (`lab.local`) | `192.168.10.10` | `255.255.255.0` | `192.168.10.10` |
-| `WIN11-CL01` | Windows 11 Enterprise | Domain-Joined Workstation / Endpoint | `192.168.10.20` | `255.255.255.0` | `192.168.10.10` |
+| `WIN11-CL01` | Windows 11 Enterprise | Domain-Joined User Workstation | `192.168.10.20` | `255.255.255.0` | `192.168.10.10` |
 
-* **Ticketing & Support Queue:** osTicket (Tier 1 Help Desk intake, triage, priority handling, and SLA tracking)
-* **Lab Host:** VMware Workstation (`192.168.10.0/24` isolated network segment)
-
----
-
-## 📁 Repository Structure & Procedures
-
-### 1. 🛠️ Tier 1 Troubleshooting & Endpoint Diagnostics
-* **Focus:** Step-by-step resolution guides for common Tier 1 support tickets and Windows 11 endpoint issues.
-* **Network & DNS Isolation:** Static IPv4 configuration (`192.168.10.0/24`), pointing client DNS to `DC01-Server` (`192.168.10.10`) for domain discovery and `SYSVOL` access, and isolating Layer 3 connectivity vs. DNS resolution using `ipconfig /all`, `ipconfig /flushdns`, `ping` (IP vs. FQDN), `nslookup lab.local`, `tracert`, and `netstat`.
-* **Windows 11 Diagnostics & Repair:** Reviewing Event Viewer (`System` and `Application` logs), monitoring CPU/memory/disk bottlenecks with Task Manager and Resource Monitor, managing background services (`services.msc`) and print queues (`spoolsv.exe`), running `sfc /scannow` and `DISM` repairs, and diagnosing corrupted vs. temporary user profiles.
-
-### 2. 👤 Active Directory, File Shares & Group Policy
-* **Focus:** Standard operating procedures for Tier 1 account administration, shared drives, and endpoint configuration.
-* **AD DS & Account Management:** Promoting `DC01-Server` for `lab.local`, joining `WIN11-CL01`, verifying secure channel/policy state (`whoami`, `gpresult /r`, `Test-ComputerSecureChannel`), organizing OUs (`IT_Staff`), users (`ttech`), and security groups (`CompanyShare_Users`) in ADUC, and handling account lockouts, password resets, and group access requests.
-* **File Shares & GPOs:** Provisioning `C:\CompanyShare` with NTFS and Share permissions, testing manual drive mapping (`net use Z:` and File Explorer), deploying drive maps via Group Policy (`User Configuration > Preferences > Windows Settings > Drive Maps`), and verifying updates with `gpupdate /force` and `gpresult /r`.
-
-### 3. 🎫 Ticketing Workflows & Knowledge Base
-* **Focus:** Structured queue management, clean handoffs, and repeatable end-user documentation.
-* **Contents:** osTicket categories, priority/SLA workflows, clear ticket notes and escalation handoffs, and step-by-step user support guides.
-
-### 4. 🧪 Lab Test Logs & Key Takeaways
-* **Focus:** Step-by-step lab notes, verification checks, and lessons learned from troubleshooting real configuration issues.
-* **Subnet & DNS Alignment:** Client domain joins and `gpresult` policy pulls fail if secondary public DNS entries remain on the client NIC or if VMs sit on mismatched subnets.
-* **Policy Scope & Isolation:** Linking computer/user GPOs to custom OUs rather than default containers (`CN=Users` / `CN=Computers`) keeps inheritance predictable, and testing IP before hostname immediately separates network faults from DNS faults.
+* **Ticketing System:** osTicket (basic ticket intake, triage, and resolution notes)
+* **Virtualization Platform:** VMware Workstation (`192.168.10.0/24` local lab network)
 
 ---
 
-## ⚙️ Core Tier 1 Competencies
+## 🛠️ Core Tier 1 Tasks Practiced
 
-* **Help Desk & Desktop Support:** Tier 1 troubleshooting, Windows 10/11 support, `sfc` / `DISM` / Event Viewer / Task Manager / print spooler diagnostics, user profile issues, ticket documentation, and SLA awareness
-* **Identity, Directory & File Access (Lab):** Active Directory (AD DS), ADUC, OUs, security groups, password resets/unlocks, GPO drive mappings, `gpupdate` / `gpresult`, NTFS/Share permissions, and core networking (`TCP/IP`, `DNS`, `DHCP`, `ipconfig`, `nslookup`, `ping`)
-* **Support Tools & Virtualization:** osTicket, Windows Server 2022, and VMware Workstation
+### 1. User Account & Access Support (Active Directory)
+* Joined `WIN11-CL01` to the `lab.local` domain and verified domain login and policy status (`whoami`, `gpresult /r`, `Test-ComputerSecureChannel`).
+* Managed basic user accounts (`ttech`), departmental Organizational Units (`IT_Staff`), and security groups (`CompanyShare_Users`) in **Active Directory Users and Computers (ADUC)**.
+* Practiced common Tier 1 account tickets: password resets, unlocking locked-out accounts, and updating group memberships for folder access.
+
+### 2. Shared Drives & Basic Group Policy
+* Created a shared folder (`C:\CompanyShare`) with NTFS and Share permissions.
+* Mapped network drives manually (`net use Z:` and File Explorer) and verified automated drive mapping via Group Policy (`User Configuration > Preferences > Windows Settings > Drive Maps`).
+* Refreshed and verified workstation policies using `gpupdate /force` and `gpresult /r`.
+
+### 3. Windows 11 Workstation Troubleshooting
+* **Logs & Errors:** Checked **Event Viewer** (`System` and `Application` logs) to identify application crashes and service errors.
+* **Performance & Apps:** Checked CPU, memory, and disk usage in **Task Manager** and **Resource Monitor** to troubleshoot slow or frozen apps.
+* **Print Spooler & Services:** Restarted stuck print queues (`spoolsv.exe`) and checked background services in `services.msc`.
+* **System & Profile Fixes:** Ran `sfc /scannow` and `DISM` to repair system files, and practiced identifying temporary or corrupted user profiles.
+
+### 4. Basic Network & DNS Troubleshooting
+* Configured static IPv4 settings (`192.168.10.0/24`) and pointed workstation DNS to `DC01-Server` (`192.168.10.10`).
+* Used command-line tools to isolate local network vs. DNS issues:
+  * `ipconfig /all` and `ipconfig /flushdns`
+  * `ping` (testing IP connectivity vs. hostname resolution)
+  * `nslookup lab.local`
+  * `tracert` and `netstat`
+
+### 5. Ticket Documentation (osTicket)
+* Logged simulated user issues in **osTicket** with clear problem descriptions, troubleshooting steps taken, root causes, and resolution notes.
+
+---
+
+## 💡 Key Lessons Learned
+* **Check DNS & Subnets First:** Domain joins and Group Policy updates fail if a workstation has the wrong subnet mask or a secondary public DNS server configured.
+* **Isolate Step-by-Step:** Pinging an IP address before testing a hostname quickly tells you whether an issue is a network connection problem or a DNS problem.
+* **Document Clearly:** Recording exact commands run and error messages seen makes repeat fixes faster and escalations cleaner.
