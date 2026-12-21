@@ -40,13 +40,14 @@ A hands-on virtualized home lab built in **VMware Workstation** (`lab.local`) to
 
 ## 📸 Evidence Screenshots
 
-- `screenshots/01-vmware-network-setup.png` — VMware topology and adapter alignment
-- `screenshots/02-ipconfig-dns-check.png` — `ipconfig /all`, `ping`, `nslookup lab.local`, and `ipconfig /flushdns`
-- `screenshots/03-aduc-ou-and-user.png` — `IT_Staff` OU, `ttech`, and account lockout/unlock lifecycle
-- `screenshots/04-domain-trust-check.png` — `whoami` and `Test-ComputerSecureChannel -Verbose`
-- `screenshots/05-event-viewer-spooler.png` — Event Viewer error inspection and `services.msc` Print Spooler check
-- `screenshots/06-taskmgr-sfc-dism.png` — Task Manager performance monitoring and `sfc /scannow` / `DISM` output
+Click any link below to view the full-resolution screenshot in the [`screenshots/`](screenshots/) folder:
 
+- [01 — VMware Network Setup & Adapter Alignment](screenshots/01-vmware-network-setup.png)
+- [02 — IP, Connectivity & DNS Verification (`ipconfig /all`, `ping`, `nslookup lab.local`)](screenshots/02-ipconfig-dns-check.png)
+- [03 — Active Directory OU, User & Lockout Lifecycle (`IT_Staff`, `ttech`)](screenshots/03-aduc-ou-and-user.png)
+- [04 — Domain Join & Secure Channel Trust (`whoami`, `Test-ComputerSecureChannel`)](screenshots/04-domain-trust-check.png)
+- [05 — Event Viewer Error Inspection & Print Spooler Check](screenshots/05-event-viewer-spooler.png)
+- [06 — Task Manager Performance & `sfc /scannow` / `DISM` Output](screenshots/06-taskmgr-sfc-dism.png)
 ---
 
 ## 💡 Key Lessons Learned
